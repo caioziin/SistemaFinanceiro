@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/sistema_financeiro?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: sf_user
+    password: strong_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate.format_sql: true
+
+  flyway:
+    enabled: true
+    user: sf_user
+    password: strong_password
+    locations: classpath:db/migration
+
+  sql:
+    init:
+      mode: never
+
+
+
+api:
+  security:
+    token:
+      secret: ${JWT_SECRET:Zt7wQ9nL3pX2rS8mN5yT0cV4uF1e0aK9jR3dW2bH8yU0sC5Qm7P2t1L4oE9i}
+
+server:
+  port: 8080
